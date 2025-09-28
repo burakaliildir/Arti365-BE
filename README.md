@@ -59,6 +59,15 @@ Başarılı Response:
 }
 ```
 
+Başarılı işlem akışını gösteren örnek:
+
+![Job oluşturma başarılı akışı](docs/Create%20-%20Done.gif)
+
+Başarısız işlem akışını gösteren örnek:
+
+![Job oluşturma başarısız akışı](docs/Create%20-%20Failed.gif)
+
+---
 
 ### Job Find By Id Request-Response
 
