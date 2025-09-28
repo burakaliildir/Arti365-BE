@@ -1,0 +1,47 @@
+services:
+  arti365-api:
+    container_name: Arti365API
+    image: arti365-api:latest
+    build:
+      context: .
+      dockerfile: src/Arti365.API/Dockerfile
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://0.0.0.0:8080
+      RABBITMQ__HOST: arti365-rabbitmq
+      RABBITMQ__USERNAME: mqadmin
+      RABBITMQ__PASSWORD: mqadminpassword
+      RABBITMQ__VIRTUALHOST: /
+      RABBITMQ__PREFETCH: "50"
+    ports:
+      - "8080:8080"
+    networks:
+      - arti365_network
+    depends_on:
+      arti365-rabbitmq:
+        condition: service_healthy
+    restart: always
+
+  arti365-rabbitmq:
+    container_name: Arti365RabbitMQ
+    image: rabbitmq:3-management
+    environment:
+      RABBITMQ_DEFAULT_USER: mqadmin
+      RABBITMQ_DEFAULT_PASS: mqadminpassword
+      RABBITMQ_DEFAULT_VHOST: /
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    networks:
+      - arti365_network
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+    restart: always
+
+networks:
+  arti365_network:
+    name: arti365_network
+    driver: bridge
